@@ -1,5 +1,11 @@
 """
-LOT'S OF TEXT GOES HERE DESCRIBING WHAT'S GOING ON
+Flask web application for emotion detection.
+
+This module creates a Flask app that serves a web interface for
+analyzing the emotional content of user-provided text. It exposes
+an endpoint that passes the text to the emotion_detector function
+from the EmotionDetection package and returns the scores for anger,
+disgust, fear, joy, and sadness, along with the dominant emotion.
 """
 from flask import Flask, render_template, request
 from EmotionDetection.emotion_detection import emotion_detector
@@ -9,7 +15,16 @@ app = Flask("Emotion Detector")
 @app.route("/emotionDetector")
 def emo_detector():
     """
-    LOT'S OF TEXT GOES HERE DESCRIBING WHAT'S GOING ON
+    Analyze the emotion of the text provided in the request.
+
+    Retrieves the 'textToAnalyze' query parameter from the incoming
+    request, passes it to the emotion_detector function, and returns
+    a formatted string containing the emotion scores for anger,
+    disgust, fear, joy, and sadness, as well as the dominant emotion.
+
+    Returns:
+        str: A formatted statement describing the system's emotion
+        analysis response and identifying the dominant emotion.
     """
     text_to_analyze = request.args.get('textToAnalyze')
     response = emotion_detector(text_to_analyze)
@@ -26,7 +41,14 @@ def emo_detector():
 @app.route("/")
 def render_index_page():
     """
-    LOT'S OF TEXT GOES HERE DESCRIBING WHAT'S GOING ON
+    Render the application's home page.
+
+    Handles requests to the root URL ("/") and returns the
+    index.html template, which provides the user interface
+    for entering text to be analyzed for emotion.
+
+    Returns:
+        str: The rendered index.html page.
     """
     return render_template('index.html')
 
